@@ -1,0 +1,44 @@
+<div class="header">
+  <h2>DevOps Engineers</h2>
+  <button class="add-btn" (click)="openModal()">+ Add Engineer</button>
+</div>
+
+<!-- ✅ LIST -->
+<div class="list">
+  <div class="card" *ngFor="let e of engineers">
+    <div>
+      <h4>{{ e.username }}</h4>
+      <p>{{ e.email }}</p>
+    </div>
+
+    <button class="delete-btn" (click)="delete(e.id!)">
+      Delete
+    </button>
+  </div>
+</div>
+
+<!-- ✅ MODAL -->
+<div class="modal" *ngIf="showModal">
+  <div class="modal-content">
+
+    <h3>Create Engineer</h3>
+
+    <form [formGroup]="form" (ngSubmit)="create()">
+
+      <input placeholder="username" formControlName="username">
+      <input placeholder="password" formControlName="password">
+      <input placeholder="email" formControlName="email">
+      <input placeholder="firstName" formControlName="firstName">
+      <input placeholder="lastName" formControlName="lastName">
+      <input placeholder="experience" type="number" formControlName="experience">
+      <input placeholder="dateOfBirth" formControlName="dateOfBirth">
+
+      <div class="actions">
+        <button type="submit">Create</button>
+        <button type="button" class="cancel" (click)="closeModal()">Cancel</button>
+      </div>
+
+    </form>
+
+  </div>
+</div>
