@@ -1,0 +1,10 @@
+target/
+*.jar
+*.class
+node_modules/
+dist/
+.angular/
+.idea/
+.vscode/
+*.env
+*-local.properties
